@@ -1,76 +1,94 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Tribe Studio | Barbershop in East Boston</title>
-<meta name="description" content="The Tribe Studio barbershop, two locations in East Boston: 55 Chelsea St and 917 Bennington St. Book online.">
-<link rel="icon" type="image/jpeg" href="assets/logo.jpg">
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Barbershop in East Boston with two locations: 55 Chelsea St and 917 Bennington St. Fades, line ups, beards, designs and color. Book online on Booksy.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://antoniolizarragabos.github.io/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- Link previews (WhatsApp, Instagram, iMessage, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Tribe Studio | Barbershop in East Boston">
+<meta property="og:description" content="Two locations in East Boston. Book online on Booksy.">
+<meta property="og:image" content="https://antoniolizarragabos.github.io/assets/logo.jpg">
+<meta property="og:url" content="https://antoniolizarragabos.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script>
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          ink: "#0b0b0b",
-          coal: "#141414",
-          panel: "#1a1a1a",
-          line: "#2a2a2a",
-          gold: "#e9c349",
-          "gold-deep": "#c9a22e",
-          muted: "#a8a29a"
-        },
-        fontFamily: {
-          display: ["Montserrat", "sans-serif"],
-          body: ["Inter", "sans-serif"],
-          mono: ["JetBrains Mono", "monospace"]
-        },
-        maxWidth: { site: "1200px" }
-      }
-    }
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
+
+<!-- Business details for Google search results -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "The Tribe Studio 1 – Maverick",
+    "image": "https://antoniolizarragabos.github.io/assets/img/studio-chelsea.jpg",
+    "logo": "https://antoniolizarragabos.github.io/assets/logo.jpg",
+    "url": "https://antoniolizarragabos.github.io/",
+    "telephone": "+1-857-334-9508",
+    "priceRange": "$25–$150",
+    "paymentAccepted": "Cash",
+    "address": { "@type": "PostalAddress", "streetAddress": "55 Chelsea St", "addressLocality": "East Boston", "addressRegion": "MA", "postalCode": "02128", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 42.37132, "longitude": -71.03701 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday"], "opens": "10:00", "closes": "18:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/thetribestudiobarber/", "https://thetribestudio.booksy.com"]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BarberShop",
+    "name": "The Tribe Studio 2 – Orient Heights",
+    "image": "https://antoniolizarragabos.github.io/assets/img/studio-bennington.jpg",
+    "logo": "https://antoniolizarragabos.github.io/assets/logo.jpg",
+    "url": "https://antoniolizarragabos.github.io/",
+    "telephone": "+1-857-334-9508",
+    "priceRange": "$25–$150",
+    "paymentAccepted": "Cash",
+    "address": { "@type": "PostalAddress", "streetAddress": "917 Bennington St", "addressLocality": "East Boston", "addressRegion": "MA", "postalCode": "02128", "addressCountry": "US" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 42.38538, "longitude": -71.00994 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "20:00" }
+    ],
+    "sameAs": ["https://www.instagram.com/thetribestudiobarber/", "https://thetribestudio2orientheights.booksy.com"]
   }
+]
 </script>
-<style>
-  html { scroll-behavior: smooth; }
-  body { font-family: Inter, sans-serif; }
-  .eyebrow { font-family: Montserrat, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #e9c349; }
-  .hero-glow { background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(233,195,73,.14), transparent 70%); }
-  .hero-logo {
-    mix-blend-mode: lighten;
-    -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
-            mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
-  }
-  .grain { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 28px 28px; }
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
-  .reveal.is-visible { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-  .lang-btn[aria-pressed="true"] { background: #e9c349; color: #0b0b0b; }
-</style>
 </head>
-<body class="bg-ink text-neutral-200 antialiased selection:bg-gold/30">
+<body class="bg-ink pb-20 font-body text-neutral-200 antialiased selection:bg-gold/30 sm:pb-0">
+
+<a href="#services" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-ink" data-i18n="skip">Skip to content</a>
 
 <!-- Header -->
 <header id="site-header" class="sticky top-0 z-50 border-b border-transparent bg-ink/80 backdrop-blur-md transition-colors duration-300">
   <div class="mx-auto flex max-w-site items-center justify-between gap-3 px-4 py-3 sm:px-5">
-    <a href="#top" class="whitespace-nowrap font-display text-lg font-extrabold leading-tight tracking-tighter text-[#f2ca50] sm:text-3xl xl:text-[40px] xl:leading-[48px]">THE TRIBE STUDIO</a>
-    <nav class="hidden items-center gap-8 lg:flex">
+    <a href="#top" class="whitespace-nowrap font-display text-lg font-extrabold leading-tight tracking-tighter text-gold-bright sm:text-3xl xl:text-[40px] xl:leading-[48px]">THE TRIBE STUDIO</a>
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
       <a href="#services" class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold" data-i18n="nav.services">Services</a>
+      <a href="#work" class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold" data-i18n="nav.work">Our work</a>
+      <a href="#barbers" class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold" data-i18n="nav.barbers">Barbers</a>
       <a href="#locations" class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted transition-colors hover:text-gold" data-i18n="nav.locations">Locations</a>
     </nav>
     <div class="flex items-center gap-2 sm:gap-3">
-      <a href="https://www.instagram.com/thetribestudiobarber/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" class="rounded-full p-1.5 text-neutral-300 sm:p-2 transition-colors hover:text-gold">
+      <a href="https://www.instagram.com/thetribestudiobarber/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" class="rounded-full p-1.5 text-neutral-300 transition-colors hover:text-gold sm:p-2">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9 3.72 3.72 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
       </a>
-      <a href="https://wa.me/18573349508" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="rounded-full p-1.5 text-neutral-300 sm:p-2 transition-colors hover:text-gold">
+      <a href="https://wa.me/18573349508" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="rounded-full p-1.5 text-neutral-300 transition-colors hover:text-gold sm:p-2">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
       </a>
-      <div class="flex overflow-hidden rounded-full border border-line text-xs font-bold" role="group" aria-label="Language">
-        <button type="button" class="lang-btn px-2.5 py-1.5 sm:px-3 transition-colors" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn px-2.5 py-1.5 sm:px-3 transition-colors" data-lang="es" aria-pressed="false">ES</button>
+      <div class="flex overflow-hidden rounded-full border border-line text-xs font-bold" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-btn px-2.5 py-1.5 transition-colors sm:px-3" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" class="lang-btn px-2.5 py-1.5 transition-colors sm:px-3" data-lang="es" aria-pressed="false" lang="es">ES</button>
       </div>
       <a href="#locations" class="hidden rounded-md bg-gold px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold-deep sm:inline-block" data-i18n="cta.book">Book now</a>
     </div>
@@ -80,19 +98,24 @@
 <main id="top">
 
   <!-- Hero -->
-  <section class="relative flex min-h-[92vh] items-center justify-center overflow-hidden px-6 py-12">
+  <section class="relative flex min-h-[88svh] items-center justify-center overflow-hidden px-6 py-12">
     <div class="grain pointer-events-none absolute inset-0 opacity-60"></div>
     <div class="hero-glow pointer-events-none absolute inset-0"></div>
     <div class="relative z-10 flex flex-col items-center text-center">
-      <img src="assets/logo.jpg" alt="The Tribe Studio" class="hero-logo w-[22rem] max-w-[92vw] sm:w-[28rem] md:w-[34rem]">
+      <h1 class="sr-only">The Tribe Studio, barbershop in East Boston</h1>
+      <img src="assets/logo.jpg" alt="The Tribe Studio" width="1017" height="1017" fetchpriority="high" class="hero-logo h-auto w-[22rem] max-w-[92vw] sm:w-[28rem] md:w-[34rem]">
       <p class="-mt-4 font-display text-sm font-semibold uppercase tracking-[0.35em] text-muted" data-i18n="hero.where">Barbershop · East Boston</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="#locations" class="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-coal/70 px-4 py-2 text-sm text-neutral-300 transition hover:border-gold/50">
+        <span class="tracking-widest text-gold" aria-hidden="true">★★★★★</span>
+        <span><strong class="font-semibold text-white">5.0</strong> · <span data-i18n="hero.reviews">1,000+ reviews on Booksy</span></span>
+      </a>
+      <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <a href="#locations" class="rounded-md bg-gold px-9 py-4 font-display text-sm font-bold uppercase tracking-[0.15em] text-ink shadow-[0_0_30px_rgba(233,195,73,.25)] transition hover:-translate-y-0.5 hover:bg-gold-deep" data-i18n="cta.bookAppt">Book an appointment</a>
-        <a href="#services" class="rounded-md border border-line px-9 py-4 font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="cta.services">See services</a>
+        <a href="#services" class="rounded-md border border-line px-9 py-4 font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="cta.services">See prices</a>
       </div>
     </div>
-    <a href="#services" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted/60 transition hover:text-gold" aria-label="Scroll down">
-      <svg class="h-7 w-7 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    <a href="#services" class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-muted/60 transition hover:text-gold sm:block" aria-label="Scroll down">
+      <svg class="h-7 w-7 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
     </a>
   </section>
 
@@ -100,7 +123,7 @@
   <div class="border-y border-line bg-coal">
     <div class="mx-auto flex max-w-site flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 py-4 text-center font-display text-xs font-bold uppercase tracking-[0.2em]">
       <span class="text-gold" data-i18n="notice.cash">Cash only</span>
-      <span class="text-line">◆</span>
+      <span class="text-line" aria-hidden="true">◆</span>
       <span class="text-neutral-300" data-i18n="notice.atm">ATM on site at both locations</span>
     </div>
   </div>
@@ -108,46 +131,46 @@
   <!-- Services -->
   <section id="services" class="reveal scroll-mt-20 px-6 py-20 md:py-28">
     <div class="mx-auto max-w-site">
-      <div class="grid items-start gap-16 lg:grid-cols-2">
+      <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="space-y-6 lg:sticky lg:top-28">
           <p class="eyebrow" data-i18n="services.eyebrow">Prices</p>
           <h2 class="font-display text-4xl font-extrabold leading-tight text-white md:text-6xl" data-i18n="services.title">Services</h2>
           <p class="border-l-2 border-gold py-2 pl-6 text-muted" data-i18n="services.note">Every haircut includes a hair wash and eyebrow line-up.</p>
         </div>
         <div class="divide-y divide-line">
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.lineup">Line up</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.lineup.d">Precision edging</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.lineup.d">Precision edging</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$25</span>
           </div>
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.regular">Regular haircut or kids</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.regular.d">Classic craft</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.regular.d">Classic cut</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$35</span>
           </div>
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.fade">Fade haircut</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.fade.d">Seamless transition</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.fade.d">Seamless transition</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$40</span>
           </div>
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.fadeBeard">Fade &amp; beard</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.fadeBeard.d">The complete look</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.fadeBeard.d">The complete look</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$45</span>
           </div>
-          <div class="relative -mx-4 flex items-end justify-between overflow-hidden rounded-lg border-y-2 border-gold/20 bg-gold/5 px-4 py-6">
+          <div class="relative -mx-4 flex items-end justify-between gap-4 overflow-hidden rounded-lg border-y-2 border-gold/20 bg-gold/5 px-4 pb-6 pt-9 sm:pt-6">
             <span class="absolute right-4 top-2 rounded bg-gold/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-gold" data-i18n="svc.popular">Most popular</span>
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-gold" data-i18n="svc.vip">VIP haircut</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.vip.d">Full studio experience</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.vip.d">Full studio experience</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$70</span>
           </div>
@@ -155,26 +178,156 @@
             <div class="mb-2 flex items-start justify-between gap-4">
               <div class="space-y-1">
                 <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.facial">Facial cleansing</h3>
-                <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.facial.d">With vaporizer and masks</p>
+                <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.facial.d">With steam and masks</p>
               </div>
-              <span class="whitespace-nowrap rounded border border-gold/20 bg-gold/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-gold" data-i18n="svc.facial.badge">Premium treatment</span>
+              <span class="whitespace-nowrap rounded border border-gold/20 bg-gold/10 px-3 py-1 font-mono text-[10px] font-bold uppercase text-gold" data-i18n="svc.facial.badge">Ask your barber</span>
             </div>
-            <p class="text-sm text-muted" data-i18n="svc.facial.long">A relaxing deep-clean using professional steam and custom skin masks.</p>
+            <p class="text-sm text-muted" data-i18n="svc.facial.long">A relaxing deep clean with professional steam and skin masks.</p>
           </div>
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.designs">Designs</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.designs.d">Custom hair artistry</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.designs.d">Custom hair designs</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$15+</span>
           </div>
-          <div class="group flex items-end justify-between py-6">
+          <div class="group flex items-end justify-between gap-4 py-6">
             <div class="space-y-1">
               <h3 class="font-display text-2xl font-bold text-neutral-100 transition-colors group-hover:text-gold" data-i18n="svc.color">Hair color</h3>
-              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-[#d0c5af]" data-i18n="svc.color.d">Premium dye &amp; blending</p>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-sand" data-i18n="svc.color.d">Dye &amp; blending</p>
             </div>
             <span class="font-display text-2xl font-semibold text-gold">$150+</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our work -->
+  <section id="work" class="reveal scroll-mt-20 border-t border-line px-6 py-20 md:py-28">
+    <div class="mx-auto max-w-site">
+      <div class="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow" data-i18n="work.eyebrow">Our work</p>
+          <h2 class="mt-3 font-display text-4xl font-extrabold text-white md:text-5xl" data-i18n="work.title">Fresh from the chair</h2>
+        </div>
+        <a href="https://www.instagram.com/thetribestudiobarber/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.15em] text-gold transition hover:text-gold-bright">
+          <span data-i18n="work.more">More on Instagram</span> <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <figure class="overflow-hidden rounded-xl bg-panel"><img src="assets/img/cut-1.jpg" alt="Textured fringe with a low taper fade" width="675" height="900" loading="lazy" class="aspect-[3/4] h-full w-full object-cover transition duration-500 hover:scale-105"></figure>
+        <figure class="overflow-hidden rounded-xl bg-panel"><img src="assets/img/cut-2.jpg" alt="Braids with a clean line up and beard" width="675" height="900" loading="lazy" class="aspect-[3/4] h-full w-full object-cover transition duration-500 hover:scale-105"></figure>
+        <figure class="overflow-hidden rounded-xl bg-panel"><img src="assets/img/cut-3.jpg" alt="Short slicked-back cut with a skin fade" width="675" height="900" loading="lazy" class="aspect-[3/4] h-full w-full object-cover transition duration-500 hover:scale-105"></figure>
+        <figure class="overflow-hidden rounded-xl bg-panel"><img src="assets/img/cut-4.jpg" alt="Textured crop with a mid drop fade" width="675" height="900" loading="lazy" class="aspect-[3/4] h-full w-full object-cover transition duration-500 hover:scale-105"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barbers -->
+  <section id="barbers" class="reveal scroll-mt-20 border-t border-line px-6 py-20 md:py-28">
+    <div class="mx-auto max-w-site">
+      <div class="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow" data-i18n="team.eyebrow">The team</p>
+          <h2 class="mt-3 font-display text-4xl font-extrabold text-white md:text-5xl" data-i18n="team.title">Meet the barbers</h2>
+          <p class="mt-4 max-w-md text-muted" data-i18n="team.sub">Tap a barber to book with them on Booksy.</p>
+        </div>
+        <div class="team-tabs hidden rounded-full border border-line p-1 text-sm font-bold" role="tablist" aria-label="Shop">
+          <button type="button" role="tab" id="tab-chelsea" aria-controls="team-chelsea" aria-selected="true" class="team-tab rounded-full px-5 py-2 transition-colors" data-shop="chelsea">Chelsea St</button>
+          <button type="button" role="tab" id="tab-bennington" aria-controls="team-bennington" aria-selected="false" class="team-tab rounded-full px-5 py-2 transition-colors" data-shop="bennington">Bennington St</button>
+        </div>
+      </div>
+      <div class="space-y-12">
+        <div id="team-chelsea" class="team-panel grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-6" role="tabpanel" aria-labelledby="tab-chelsea">
+          <h3 class="team-panel-title col-span-full font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Chelsea St · Maverick</h3>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1220489" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/andres-ospina.jpg" alt="Andres Ospina" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Andres Ospina</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1372215" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/dumar-gomez.jpg" alt="Dumar Gomez" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Dumar Gomez</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1555445" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/jean-carlos.jpg" alt="Jean Carlos" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Jean Carlos</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1705949" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/kevin-tabares.jpg" alt="Kevin Tabares" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Kevin Tabares</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1869519" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/rick.jpg" alt="Rick" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Rick</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston/staffer/1619171" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/santi-velez.jpg" alt="Santi Vélez" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Santi Vélez</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+        <div id="team-bennington" class="team-panel grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-6" role="tabpanel" aria-labelledby="tab-bennington">
+          <h3 class="team-panel-title col-span-full font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Bennington St · Orient Heights</h3>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1220778" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/jhon-mario-tabares.jpg" alt="Jhon Mario Tabares" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Jhon Mario Tabares</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1725012" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/alejandro.jpg" alt="Alejandro" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Alejandro</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1225092" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/daniel-lopera.jpg" alt="Daniel Lopera" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Daniel Lopera</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1225198" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/loanmi-alcantara.jpg" alt="Loanmi Alcántara" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Loanmi Alcántara</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1225242" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/junior-ospina.jpg" alt="Junior Ospina" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Junior Ospina</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="https://booksy.com/en-us/1283502_the-tribe-studio-2-orient-heights_barber-shop_22412_boston/staffer/1225289" target="_blank" rel="noopener" class="group block overflow-hidden rounded-xl border border-line bg-panel transition hover:border-gold/50">
+            <div class="overflow-hidden"><img src="assets/img/barbers/santiago-medina.jpg" alt="Santiago Medina" width="480" height="480" loading="lazy" class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"></div>
+            <div class="flex flex-col gap-1 px-4 py-3">
+              <span class="font-display text-sm font-bold leading-snug text-white sm:text-base">Santiago Medina</span>
+              <span class="whitespace-nowrap text-[11px] font-bold uppercase tracking-widest text-gold transition group-hover:text-gold-bright"><span data-i18n="team.book">Book</span> <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
@@ -185,47 +338,60 @@
     <div class="mx-auto max-w-site">
       <div class="mb-14 text-center">
         <p class="eyebrow" data-i18n="loc.eyebrow">Locations</p>
-        <h2 class="mt-3 font-display text-4xl font-extrabold text-white md:text-5xl" data-i18n="loc.title">Two studios in East Boston</h2>
+        <h2 class="mt-3 font-display text-4xl font-extrabold text-white md:text-5xl" data-i18n="loc.title">Two shops in East Boston</h2>
+        <p class="mx-auto mt-4 max-w-md text-muted" data-i18n="loc.sub">Pick the shop closest to you and book your barber online.</p>
       </div>
 
       <div class="grid gap-6 md:grid-cols-2">
         <!-- Studio 1 -->
-        <article class="location flex flex-col rounded-2xl border border-line bg-ink p-8 transition-colors duration-300 hover:border-gold/50 md:p-10" data-hours='{"0":["10:00","18:00"],"1":["09:00","21:00"],"2":["09:00","21:00"],"3":["09:00","21:00"],"4":["09:00","21:00"],"5":["09:00","21:00"],"6":["09:00","21:00"]}'>
-          <div class="flex items-center justify-between gap-4">
-            <span class="font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Studio 01</span>
-            <span class="status rounded-full px-3 py-1 text-xs font-semibold"></span>
-          </div>
-          <h3 class="mt-3 font-display text-3xl font-extrabold text-white">Chelsea St</h3>
-          <address class="mt-2 not-italic text-muted">55 Chelsea St<br>East Boston, MA 02128</address>
+        <article class="location flex flex-col overflow-hidden rounded-2xl border border-line bg-ink transition-colors duration-300 hover:border-gold/50" data-hours='{"0":["10:00","18:00"],"1":["09:00","21:00"],"2":["09:00","21:00"],"3":["09:00","21:00"],"4":["09:00","21:00"],"5":["09:00","21:00"],"6":["09:00","21:00"]}'>
+          <img src="assets/img/studio-chelsea.jpg" alt="Inside The Tribe Studio on Chelsea St: gold barber chairs under hexagon lights" width="594" height="594" loading="lazy" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-7 md:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <span class="font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Studio 1 · Maverick</span>
+              <span class="status whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold" aria-live="polite"></span>
+            </div>
+            <h3 class="mt-3 font-display text-3xl font-extrabold text-white">Chelsea St</h3>
+            <address class="mt-2 not-italic text-muted">55 Chelsea St, East Boston, MA 02128</address>
+            <a href="https://thetribestudio.booksy.com" target="_blank" rel="noopener" class="mt-3 inline-flex w-fit items-center gap-2 text-sm text-neutral-300 transition hover:text-gold">
+              <span class="text-gold" aria-hidden="true">★</span> <strong class="text-white">5.0</strong> · <span><span>604</span> <span data-i18n="loc.reviews">reviews on Booksy</span></span>
+            </a>
 
-          <div class="mt-8 border-t border-line pt-6">
-            <p class="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-white" data-i18n="loc.hours">Hours</p>
-            <ul class="hours space-y-1.5 text-sm"></ul>
-          </div>
+            <div class="mt-7 border-t border-line pt-6">
+              <p class="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-white" data-i18n="loc.hours">Hours</p>
+              <ul class="hours space-y-1.5 text-sm"></ul>
+            </div>
 
-          <div class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-            <a href="https://thetribestudio.booksy.com" target="_blank" rel="noopener" class="flex-1 rounded-md bg-gold py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold-deep" data-i18n="cta.book">Book now</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Tribe+Studio%2C+55+Chelsea+St%2C+East+Boston%2C+MA+02128" target="_blank" rel="noopener" class="flex-1 rounded-md border border-line py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="loc.maps">View in Maps</a>
+            <div class="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
+              <a href="https://thetribestudio.booksy.com" target="_blank" rel="noopener" class="rounded-md bg-gold py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold-deep" data-i18n="cta.book">Book now</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Tribe+Studio%2C+55+Chelsea+St%2C+East+Boston%2C+MA+02128" target="_blank" rel="noopener" class="rounded-md border border-line py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="loc.maps">View in Maps</a>
+            </div>
           </div>
         </article>
 
         <!-- Studio 2 -->
-        <article class="location flex flex-col rounded-2xl border border-line bg-ink p-8 transition-colors duration-300 hover:border-gold/50 md:p-10" data-hours='{"0":["09:00","20:00"],"1":["09:00","20:00"],"2":["09:00","20:00"],"3":["09:00","20:00"],"4":["09:00","20:00"],"5":["09:00","20:00"],"6":["09:00","20:00"]}'>
-          <div class="flex items-center justify-between gap-4">
-            <span class="font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Studio 02</span>
-            <span class="status rounded-full px-3 py-1 text-xs font-semibold"></span>
-          </div>
-          <h3 class="mt-3 font-display text-3xl font-extrabold text-white">Bennington St</h3>
-          <address class="mt-2 not-italic text-muted">917 Bennington St<br>East Boston, MA 02128</address>
+        <article class="location flex flex-col overflow-hidden rounded-2xl border border-line bg-ink transition-colors duration-300 hover:border-gold/50" data-hours='{"0":["09:00","20:00"],"1":["09:00","20:00"],"2":["09:00","20:00"],"3":["09:00","20:00"],"4":["09:00","20:00"],"5":["09:00","20:00"],"6":["09:00","20:00"]}'>
+          <img src="assets/img/studio-bennington.jpg" alt="Inside The Tribe Studio on Bennington St: black barber chairs under hexagon lights" width="1000" height="562" loading="lazy" class="aspect-[16/9] w-full object-cover">
+          <div class="flex flex-1 flex-col p-7 md:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <span class="font-display text-xs font-bold uppercase tracking-[0.25em] text-gold">Studio 2 · Orient Heights</span>
+              <span class="status whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold" aria-live="polite"></span>
+            </div>
+            <h3 class="mt-3 font-display text-3xl font-extrabold text-white">Bennington St</h3>
+            <address class="mt-2 not-italic text-muted">917 Bennington St, East Boston, MA 02128</address>
+            <a href="https://thetribestudio2orientheights.booksy.com" target="_blank" rel="noopener" class="mt-3 inline-flex w-fit items-center gap-2 text-sm text-neutral-300 transition hover:text-gold">
+              <span class="text-gold" aria-hidden="true">★</span> <strong class="text-white">5.0</strong> · <span><span>431</span> <span data-i18n="loc.reviews">reviews on Booksy</span></span>
+            </a>
 
-          <div class="mt-8 border-t border-line pt-6">
-            <p class="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-white" data-i18n="loc.hours">Hours</p>
-            <ul class="hours space-y-1.5 text-sm"></ul>
-          </div>
+            <div class="mt-7 border-t border-line pt-6">
+              <p class="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-white" data-i18n="loc.hours">Hours</p>
+              <ul class="hours space-y-1.5 text-sm"></ul>
+            </div>
 
-          <div class="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-            <a href="https://thetribestudio2orientheights.booksy.com" target="_blank" rel="noopener" class="flex-1 rounded-md bg-gold py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold-deep" data-i18n="cta.book">Book now</a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Tribe+Studio+2%2C+917+Bennington+St%2C+East+Boston%2C+MA+02128" target="_blank" rel="noopener" class="flex-1 rounded-md border border-line py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="loc.maps">View in Maps</a>
+            <div class="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
+              <a href="https://thetribestudio2orientheights.booksy.com" target="_blank" rel="noopener" class="rounded-md bg-gold py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-ink transition hover:bg-gold-deep" data-i18n="cta.book">Book now</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Tribe+Studio+2%2C+917+Bennington+St%2C+East+Boston%2C+MA+02128" target="_blank" rel="noopener" class="rounded-md border border-line py-4 text-center font-display text-sm font-bold uppercase tracking-[0.15em] text-white transition hover:border-gold/60 hover:text-gold" data-i18n="loc.maps">View in Maps</a>
+            </div>
           </div>
         </article>
       </div>
@@ -237,9 +403,9 @@
 <footer class="border-t border-line bg-ink">
   <div class="mx-auto grid max-w-site gap-10 px-6 py-14 md:grid-cols-3">
     <div class="flex items-center gap-4">
-      <img src="assets/logo.jpg" alt="" class="h-16 w-auto rounded-lg">
+      <img src="assets/logo.jpg" alt="" width="64" height="64" loading="lazy" class="h-16 w-16 rounded-lg">
       <div>
-        <p class="font-display text-2xl font-extrabold tracking-tighter text-[#f2ca50] md:text-3xl">THE TRIBE STUDIO</p>
+        <p class="font-display text-2xl font-extrabold tracking-tighter text-gold-bright md:text-3xl">THE TRIBE STUDIO</p>
         <p class="mt-1 text-sm text-muted" data-i18n="notice.short">Cash only · ATM on site</p>
       </div>
     </div>
@@ -259,39 +425,62 @@
       </ul>
     </div>
   </div>
-  <div class="border-t border-line py-5 text-center text-xs text-muted/70">© <span id="year"></span> The Tribe Studio</div>
+  <div class="border-t border-line py-5 text-center text-xs text-muted/70">© <span id="year"></span> The Tribe Studio · East Boston, MA</div>
 </footer>
+
+<!-- Mobile action bar -->
+<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-line bg-ink/95 backdrop-blur-md sm:hidden" aria-label="Quick actions">
+  <a href="#locations" class="flex flex-col items-center gap-1 bg-gold py-3 font-display text-[11px] font-bold uppercase tracking-widest text-ink">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+    <span data-i18n="cta.book">Book now</span>
+  </a>
+  <a href="tel:+18573349508" class="flex flex-col items-center gap-1 py-3 font-display text-[11px] font-bold uppercase tracking-widest text-neutral-200">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.49a1 1 0 0 1-.5 1.21l-2.26 1.13a11.04 11.04 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.49 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+    <span data-i18n="bar.call">Call</span>
+  </a>
+  <a href="https://wa.me/18573349508" target="_blank" rel="noopener" class="flex flex-col items-center gap-1 py-3 font-display text-[11px] font-bold uppercase tracking-widest text-neutral-200">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</nav>
 
 <script>
   const I18N = {
     en: {
-      "nav.services": "Services", "nav.locations": "Locations",
-      "cta.book": "Book now", "cta.bookAppt": "Book an appointment", "cta.services": "See services",
-      "hero.where": "Barbershop · East Boston",
+      "skip": "Skip to content",
+      "nav.services": "Services", "nav.work": "Our work", "nav.barbers": "Barbers", "nav.locations": "Locations",
+      "cta.book": "Book now", "cta.bookAppt": "Book an appointment", "cta.services": "See prices",
+      "hero.where": "Barbershop · East Boston", "hero.reviews": "1,000+ reviews on Booksy",
       "notice.cash": "Cash only", "notice.atm": "ATM on site at both locations", "notice.short": "Cash only · ATM on site",
       "services.eyebrow": "Prices", "services.title": "Services",
       "services.note": "Every haircut includes a hair wash and eyebrow line-up.",
       "svc.lineup": "Line up", "svc.lineup.d": "Precision edging",
-      "svc.regular": "Regular haircut or kids", "svc.regular.d": "Classic craft",
+      "svc.regular": "Regular haircut or kids", "svc.regular.d": "Classic cut",
       "svc.fade": "Fade haircut", "svc.fade.d": "Seamless transition",
       "svc.fadeBeard": "Fade & beard", "svc.fadeBeard.d": "The complete look",
       "svc.popular": "Most popular", "svc.vip": "VIP haircut", "svc.vip.d": "Full studio experience",
-      "svc.facial": "Facial cleansing", "svc.facial.d": "With vaporizer and masks",
-      "svc.facial.badge": "Premium treatment",
-      "svc.facial.long": "A relaxing deep-clean using professional steam and custom skin masks.",
-      "svc.designs": "Designs", "svc.designs.d": "Custom hair artistry",
-      "svc.color": "Hair color", "svc.color.d": "Premium dye & blending",
-      "loc.eyebrow": "Locations", "loc.title": "Two studios in East Boston",
+      "svc.facial": "Facial cleansing", "svc.facial.d": "With steam and masks",
+      "svc.facial.badge": "Ask your barber",
+      "svc.facial.long": "A relaxing deep clean with professional steam and skin masks.",
+      "svc.designs": "Designs", "svc.designs.d": "Custom hair designs",
+      "svc.color": "Hair color", "svc.color.d": "Dye & blending",
+      "work.eyebrow": "Our work", "work.title": "Fresh from the chair", "work.more": "More on Instagram",
+      "team.eyebrow": "The team", "team.title": "Meet the barbers", "team.sub": "Tap a barber to book with them on Booksy.", "team.book": "Book",
+      "loc.eyebrow": "Locations", "loc.title": "Two shops in East Boston",
+      "loc.sub": "Pick the shop closest to you and book your barber online.",
+      "loc.reviews": "reviews on Booksy",
       "loc.hours": "Hours", "loc.maps": "View in Maps",
       "foot.contact": "Contact",
       "foot.h1a": "Mon–Sat 9 AM–9 PM", "foot.h1b": "Sun 10 AM–6 PM", "foot.h2": "Every day 9 AM–8 PM",
-      "status.open": "Open now", "status.closed": "Closed now", "today": "Today"
+      "bar.call": "Call",
+      "status.open": "Open now", "status.closed": "Closed now", "status.closes": "Open · closes", "status.opens": "Closed · opens", "today": "Today", "closed": "Closed"
     },
     es: {
-      "nav.services": "Servicios", "nav.locations": "Ubicaciones",
-      "cta.book": "Reservar", "cta.bookAppt": "Reservar una cita", "cta.services": "Ver servicios",
-      "hero.where": "Barbería · East Boston",
-      "notice.cash": "Solo efectivo", "notice.atm": "Cajero automático en ambas sedes", "notice.short": "Solo efectivo · Cajero en el local",
+      "skip": "Saltar al contenido",
+      "nav.services": "Servicios", "nav.work": "Trabajos", "nav.barbers": "Barberos", "nav.locations": "Ubicaciones",
+      "cta.book": "Reservar", "cta.bookAppt": "Reservar una cita", "cta.services": "Ver precios",
+      "hero.where": "Barbería · East Boston", "hero.reviews": "más de 1,000 reseñas en Booksy",
+      "notice.cash": "Solo efectivo", "notice.atm": "Cajero automático en ambas barberías", "notice.short": "Solo efectivo · Cajero en el local",
       "services.eyebrow": "Precios", "services.title": "Servicios",
       "services.note": "Todos los cortes incluyen lavado de cabello y marcado de cejas.",
       "svc.lineup": "Line up (contorno)", "svc.lineup.d": "Perfilado de precisión",
@@ -299,16 +488,21 @@
       "svc.fade": "Corte fade", "svc.fade.d": "Degradado perfecto",
       "svc.fadeBeard": "Fade y barba", "svc.fadeBeard.d": "El look completo",
       "svc.popular": "El más pedido", "svc.vip": "Corte VIP", "svc.vip.d": "Experiencia completa",
-      "svc.facial": "Limpieza facial", "svc.facial.d": "Con vaporizador y mascarillas",
-      "svc.facial.badge": "Tratamiento premium",
-      "svc.facial.long": "Una limpieza profunda y relajante con vapor profesional y mascarillas para la piel.",
-      "svc.designs": "Diseños", "svc.designs.d": "Arte personalizado en el cabello",
-      "svc.color": "Color de cabello", "svc.color.d": "Tinte y degradado premium",
+      "svc.facial": "Limpieza facial", "svc.facial.d": "Con vapor y mascarillas",
+      "svc.facial.badge": "Pregunta a tu barbero",
+      "svc.facial.long": "Una limpieza profunda y relajante con vapor profesional y mascarillas.",
+      "svc.designs": "Diseños", "svc.designs.d": "Diseños personalizados",
+      "svc.color": "Color de cabello", "svc.color.d": "Tinte y degradado",
+      "work.eyebrow": "Trabajos", "work.title": "Recién salidos de la silla", "work.more": "Más en Instagram",
+      "team.eyebrow": "El equipo", "team.title": "Conoce a los barberos", "team.sub": "Toca un barbero para reservar directamente en Booksy.", "team.book": "Reservar",
       "loc.eyebrow": "Ubicaciones", "loc.title": "Dos barberías en East Boston",
+      "loc.sub": "Elige la barbería más cercana y reserva con tu barbero en línea.",
+      "loc.reviews": "reseñas en Booksy",
       "loc.hours": "Horario", "loc.maps": "Ver en Maps",
       "foot.contact": "Contacto",
       "foot.h1a": "Lun–Sáb 9 AM–9 PM", "foot.h1b": "Dom 10 AM–6 PM", "foot.h2": "Todos los días 9 AM–8 PM",
-      "status.open": "Abierto ahora", "status.closed": "Cerrado ahora", "today": "Hoy"
+      "bar.call": "Llamar",
+      "status.open": "Abierto ahora", "status.closed": "Cerrado ahora", "status.closes": "Abierto · cierra", "status.opens": "Cerrado · abre", "today": "Hoy", "closed": "Cerrado"
     }
   };
   const DAYS = {
@@ -316,7 +510,7 @@
     es: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"]
   };
 
-  // Current day/time in Boston, regardless of the visitor's time zone
+  // Current day and time in Boston, whatever the visitor's own time zone is
   function bostonNow() {
     const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
     const get = t => parts.find(p => p.type === t).value;
@@ -327,29 +521,40 @@
   const fmt = s => { const [h, m] = s.split(":").map(Number); const h12 = ((h + 11) % 12) + 1; return h12 + (m ? ":" + String(m).padStart(2, "0") : "") + " " + (h < 12 ? "AM" : "PM"); };
 
   function renderLocations(lang) {
+    const t = I18N[lang];
     const now = bostonNow();
     document.querySelectorAll(".location").forEach(card => {
       const hours = JSON.parse(card.dataset.hours);
       const list = card.querySelector(".hours");
       list.innerHTML = "";
-      // Monday first
-      [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+      [1, 2, 3, 4, 5, 6, 0].forEach(d => { // Monday first
         const h = hours[d];
         const isToday = d === now.day;
         const li = document.createElement("li");
-        li.className = "flex justify-between " + (isToday ? "text-gold font-semibold" : "text-neutral-300");
+        li.className = "flex justify-between gap-4 " + (isToday ? "font-semibold text-gold" : "text-neutral-300");
         const name = document.createElement("span");
-        name.textContent = DAYS[lang][d] + (isToday ? " · " + I18N[lang].today : "");
+        name.textContent = DAYS[lang][d] + (isToday ? " · " + t.today : "");
         const time = document.createElement("span");
-        time.textContent = h ? fmt(h[0]) + " – " + fmt(h[1]) : (lang === "es" ? "Cerrado" : "Closed");
+        time.textContent = h ? fmt(h[0]) + " – " + fmt(h[1]) : t.closed;
         li.append(name, time);
         list.append(li);
       });
+
+      // Status badge: "Open · closes 9 PM" or "Closed · opens 9 AM"
       const today = hours[now.day];
       const open = today && now.minutes >= toMin(today[0]) && now.minutes < toMin(today[1]);
+      let label;
+      if (open) {
+        label = t["status.closes"] + " " + fmt(today[1]);
+      } else if (today && now.minutes < toMin(today[0])) {
+        label = t["status.opens"] + " " + fmt(today[0]);
+      } else {
+        const next = hours[(now.day + 1) % 7];
+        label = next ? t["status.opens"] + " " + fmt(next[0]) : t["status.closed"];
+      }
       const badge = card.querySelector(".status");
-      badge.textContent = open ? I18N[lang]["status.open"] : I18N[lang]["status.closed"];
-      badge.className = "status rounded-full px-3 py-1 text-xs font-semibold " + (open ? "bg-emerald-500/15 text-emerald-400" : "bg-neutral-700/40 text-neutral-400");
+      badge.textContent = label;
+      badge.className = "status whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold " + (open ? "bg-emerald-500/15 text-emerald-400" : "bg-neutral-700/40 text-neutral-300");
     });
   }
 
@@ -369,16 +574,32 @@
   let initial = "en";
   try { initial = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"); } catch (e) {}
   setLang(initial);
+  // Keep the open/closed badge current if the page stays open
+  setInterval(() => renderLocations(document.documentElement.lang), 60000);
+
+  // Barbers: switch between the two shops
+  function showShop(shop) {
+    document.querySelectorAll(".team-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.shop === shop)));
+    document.querySelectorAll(".team-panel").forEach(p => p.classList.toggle("hidden", p.id !== "team-" + shop));
+  }
+  document.querySelector(".team-tabs").classList.replace("hidden", "flex");
+  document.querySelectorAll(".team-panel-title").forEach(h => h.classList.add("sr-only"));
+  document.querySelectorAll(".team-tab").forEach(b => b.addEventListener("click", () => showShop(b.dataset.shop)));
+  showShop("chelsea");
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Reveal on scroll
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-  }), { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  // Fade sections in as they scroll into view
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    }), { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
+  }
 
-  // Header border once scrolled
+  // Show the header's bottom border once the page is scrolled
   const header = document.getElementById("site-header");
   const onScroll = () => header.classList.toggle("border-line", window.scrollY > 20);
   window.addEventListener("scroll", onScroll, { passive: true });
